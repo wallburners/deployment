@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv0001
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: slow
+  capacity:
+    storage: 5Gi
+  hostPath:
+    path: /data/pv0001/
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: myclaim
+spec:
+  accessModes:
+    - ReadWriteOnce
+  volumeMode: Filesystem
+  resources:
+    requests:
+      storage: 3Gi
+  storageClassName: slow
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: wbdev
+  labels:
+    name: wbdev
+spec:
+  containers:
+    - name: wbdev
+      image: wallburners/wbdev
+      imagePullPolicy: Never
+#      command: [ "/bin/bash" ]
+      stdin: true
+      tty: true
+      volumeMounts:
+      - mountPath: "/code"
+        name: mypd
+  volumes:
+    - name: mypd
+      persistentVolumeClaim:
+        claimName: myclaim
