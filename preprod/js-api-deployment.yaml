@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: js-api
+  labels:
+    app: js-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: js-api
+  template:
+    metadata:
+      labels:
+        app: js-api
+    spec:
+      containers:
+      - name: js-api
+        ports:
+        - containerPort: 8080
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.4.7.1
+        env:
+          - name: APP_ENV
+            value: prod
+          - name: ROOT_URL
+            value: https://pp.wallburners.art
+          - name: WEB3_PROVIDER
+            value: wss://ropsten.infura.io/ws/v3/f5987a8cc31f4cbf85109774f163904d
+          - name: WB_ADDRESS
+            value: 0x8bCf2B02573d158eff84a55cBEf28971A3140100
+          - name: MAIL_SUPPORT
+            value: support-preprod@wallburners.art
+          - name: SECONDARY_SALE_ACCOUNT
+            value: 0xdFc683c93CD467221d7E716dE0d19f8954e1f553
+          - name: ASSET_PRIV_KEY_HEX
+            value: 8ccb183027af196197c8fbeb15556210ff48029b7c3ba82d720c3414689ca078
+          - name: DB_PWD
+            valueFrom:
+              secretKeyRef:
+                name: db
+                key: wbpwd
+          - name: BURN_OP_PRIV_KEY_HEX
+            valueFrom:
+              secretKeyRef:
+                name: privatekeyshex
+                key: burnop
+          - name: AUTH_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: auth
+          - name: XFER_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: xfer
+          - name: CHECKMAIL_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: checkmail
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: js-api
+  labels:
+    app: js-api
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+spec:
+  ports:
+  - port: 8080
+    protocol: TCP
+  selector:
+    app: js-api

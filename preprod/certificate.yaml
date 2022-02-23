@@ -1,0 +1,7 @@
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: preprod-certificate
+spec:
+  domains:
+    - pp.wallburners.art

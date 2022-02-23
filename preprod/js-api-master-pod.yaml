@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: js-api-master
+spec:
+  serviceName: js-api-master
+  selector:
+    matchLabels:
+      app: js-api-master
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: js-api-master
+    spec:
+      containers:
+      - name: js-api-master
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:latest
+        ports:
+        - containerPort: 8080
+        env:
+          - name: APP_ENV
+            value: prod
+          - name: ROOT_URL
+            value: https://pp.wallburners.art
+          - name: ASSET_FOLDER
+            value: /assets
+          - name: WEB3_PROVIDER
+            value: wss://ropsten.infura.io/ws/v3/f5987a8cc31f4cbf85109774f163904d
+          - name: WB_ADDRESS
+            value: 0x8bCf2B02573d158eff84a55cBEf28971A3140100
+          - name: MAIL_SUPPORT
+            value: support-preprod@wallburners.art
+          - name: SECONDARY_SALE_ACCOUNT
+            value: 0xdFc683c93CD467221d7E716dE0d19f8954e1f553
+          - name: DB_PWD
+            valueFrom:
+              secretKeyRef:
+                name: db
+                key: wbpwd
+          - name: ASSET_PRIV_KEY_HEX
+            valueFrom:
+              secretKeyRef:
+                name: privatekeyshex
+                key: asset
+          - name: BURN_OP_PRIV_KEY_HEX
+            valueFrom:
+              secretKeyRef:
+                name: privatekeyshex
+                key: burnop
+          - name: AUTH_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: auth
+          - name: XFER_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: xfer
+          - name: CHECKMAIL_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: checkmail
+        volumeMounts:
+          - mountPath: "/assets"
+            name: assets
+      volumes:
+        - name: assets
+          persistentVolumeClaim:
+            claimName: assets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: js-api-master
+  name: js-api-master
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+spec:
+  ports:
+  - name: js-api-master
+    port: 8080
+    protocol: TCP
+  selector:
+    app: js-api-master

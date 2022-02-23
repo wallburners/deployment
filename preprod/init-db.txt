@@ -1,0 +1,17 @@
+-- Only on mysql-0
+CREATE USER 'replica'@'%' IDENTIFIED BY 'XXX';
+GRANT REPLICATION SLAVE ON *.* TO 'replica'@'%';
+
+-- On mysql-1
+CHANGE MASTER TO
+  MASTER_HOST='mysql-0.mysql',
+  MASTER_USER='replica',
+  MASTER_PASSWORD='XXX',
+  MASTER_PORT=3306,
+  MASTER_USE_GTID = slave_pos,
+  MASTER_CONNECT_RETRY=10;
+START SLAVE;
+
+-- MUST drop user 'replica'@'%' when setting up second replication.
+CREATE USER 'wb'@'%' IDENTIFIED BY 'XXX';
+GRANT ALL ON wallburners.* to 'wb'@'%';

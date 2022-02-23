@@ -1,0 +1,170 @@
+apiVersion: networking.gke.io/v1beta1
+kind: FrontendConfig
+metadata:
+ name: preprod-fe-config
+spec:
+ redirectToHttps:
+   enabled: true
+   responseCodeName: PERMANENT_REDIRECT
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-preprod
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    kubernetes.io/ingress.global-static-ip-name: "preprod-ip"
+    networking.gke.io/managed-certificates: "preprod-certificate"
+    networking.gke.io/v1beta1.FrontendConfig: "preprod-fe-config"
+spec:
+  rules:
+  - host: "pp.wallburners.art"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/api/v2"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/exclusive"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/img"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/checkmail"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/app"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/artist"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/en/artist"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/collector"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/en/collector"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/curator"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/en/curator"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/edition"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/en/edition"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/me"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/tag"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/en/tag"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/work"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/en/work"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/_next"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/artist"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/en/artist"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000

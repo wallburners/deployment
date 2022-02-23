@@ -1,0 +1,9 @@
+gcloud iam workload-identity-pools create github-id-pool --project=preprod-341321 --location="global" --display-name="Github ID pool"
+
+gcloud iam workload-identity-pools providers create-oidc "github-id-provider" --project=preprod-341321 --location="global" --workload-identity-pool="github-id-pool" --display-name="Github ID provider" --attribute-mapping="google.subject=assertion.sub,attribute.actor=assertion.actor,attribute.aud=assertion.aud,attribute.repository=assertion.repository" --issuer-uri="https://token.actions.githubusercontent.com"
+
+gcloud iam workload-identity-pools describe "github-id-pool" --project="preprod-341321" --location="global" --format="value(name)"
+
+gcloud iam service-accounts add-iam-policy-binding "github-to-gcr@preprod-341321.iam.gserviceaccount.com" --project=preprod-341321 --role="roles/iam.workloadIdentityUser" --member="principalSet://iam.googleapis.com/projects/1088457404307/locations/global/workloadIdentityPools/github-id-pool/attribute.repository/wallburners/js-api"
+
+gcloud iam service-accounts add-iam-policy-binding "github-to-gcr@preprod-341321.iam.gserviceaccount.com" --project=preprod-341321 --role="roles/iam.workloadIdentityUser" --member="principalSet://iam.googleapis.com/projects/1088457404307/locations/global/workloadIdentityPools/github-id-pool/attribute.repository/wallburners/marketplace-web"

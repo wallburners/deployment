@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+spec:
+  serviceName: mysql
+  selector:
+    matchLabels:
+      app: mysql
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: mysql
+    spec:
+      containers:
+      - name: mysql
+        image: "mariadb:latest"
+        volumeMounts:
+        - name: mariadb-data
+          mountPath: /var/lib/mysql
+        command:
+          - bash
+          - -c
+          - "echo -e \"[mysqld]\nlog-bin\nserver_id=$(( ${HOSTNAME#mysql-} + 1))\" >/etc/mysql/mariadb.conf.d/51-server.cnf && docker-entrypoint.sh mysqld"
+        env:
+        - name: MARIADB_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db
+              key: rootpwd
+        - name: WB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db
+              key: wbpwd
+        - name: REPLICA_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db
+              key: replicapwd
+  volumeClaimTemplates:
+  - metadata:
+      name: mariadb-data
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: premium-rwo
+      resources:
+        requests:
+          storage: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+spec:
+  selector:
+    app: mysql
+  clusterIP: None
+  ports:
+    - protocol: TCP
+      port: 3306
+      targetPort: 3306

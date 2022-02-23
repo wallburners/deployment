@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marketplace-web
+  labels:
+    app: marketplace-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: marketplace-web
+  template:
+    metadata:
+      labels:
+        app: marketplace-web
+    spec:
+      containers:
+      - name: marketplace-web
+        ports:
+        - containerPort: 3000
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/marketplace-web:latest
+        env:
+          - name: APP_ENV
+            value: preprod
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: marketplace-web
+  labels:
+    app: marketplace-web
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+spec:
+  ports:
+  - port: 3000
+    protocol: TCP
+  selector:
+    app: marketplace-web

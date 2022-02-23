@@ -1,0 +1,4 @@
+gcloud compute addresses create preprod-ip --global
+gcloud compute addresses list
+gcloud compute addresses describe preprod-ip --global
+

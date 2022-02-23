@@ -1,0 +1,2 @@
+In eth project.
+PRIVATE_KEY_HEX=contractowner npx truffle exec burnop.js 0xC6796C045B3245F985ae407092A3384A30059f9c --network=kintsugi
