@@ -18,7 +18,7 @@ spec:
       - name: js-api
         ports:
         - containerPort: 8080
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.4.7.1
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.4.9.4
         env:
           - name: APP_ENV
             value: prod
@@ -33,7 +33,10 @@ spec:
           - name: SECONDARY_SALE_ACCOUNT
             value: 0xdFc683c93CD467221d7E716dE0d19f8954e1f553
           - name: ASSET_PRIV_KEY_HEX
-            value: 8ccb183027af196197c8fbeb15556210ff48029b7c3ba82d720c3414689ca078
+            valueFrom:
+              secretKeyRef:
+                name: privatekeyshex
+                key: asset
           - name: DB_PWD
             valueFrom:
               secretKeyRef:

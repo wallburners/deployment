@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:latest
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.4.9.4
         ports:
         - containerPort: 8080
         env:
@@ -53,6 +53,8 @@ spec:
               secretKeyRef:
                 name: appkeysb64
                 key: auth
+          - name: APP_SECRET_B64
+            value: VTJeaGTPdahsavSezH9FpMhcyKZxXM2xaUlcL0EbhK4
           - name: XFER_SECRET_B64
             valueFrom:
               secretKeyRef:
