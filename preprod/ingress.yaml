@@ -36,6 +36,20 @@ spec:
             port:
               number: 8080
       - pathType: Prefix
+        path: "/api/v2/burnhost"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/api/v2/collector"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
         path: "/img"
         backend:
           service:
@@ -44,6 +58,13 @@ spec:
               number: 8080
       - pathType: Prefix
         path: "/checkmail"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/demoQRCode"
         backend:
           service:
             name: js-api
