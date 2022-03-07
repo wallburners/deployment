@@ -1,0 +1,16 @@
+All numbers below are on Ropsten.
+BUrn op needs ETH to mint and transfer:
+  0.0001219065
++ 0.000064773
+--------------
+= 0.0001866790
+
+Native transfer in ETH:
+  0.0000315
+buyAtPrice on non-existing burn (mints directly to owner):
+  0.00053962ETH
+
+So it's cheaper to tranfer ETH to burn op if burnop to mint if he is the
+intended final owner.
+
+node scripts/mintTo.js 0xC6796C045B3245F985ae407092A3384A30059f9c 6 1
