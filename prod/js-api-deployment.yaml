@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: js-api
+  labels:
+    app: js-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: js-api
+  template:
+    metadata:
+      labels:
+        app: js-api
+    spec:
+      containers:
+      - name: js-api
+        ports:
+        - containerPort: 8080
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.4.9.4
+        env:
+          - name: APP_ENV
+            value: prod
+          - name: ROOT_URL
+            value: https://wallburners.art
+          - name: WEB3_PROVIDER
+            value: wss://mainnet.infura.io/ws/v3/f5987a8cc31f4cbf85109774f163904d
+          - name: WB_ADDRESS
+            value: 0x81911bF1Df4c9a92f91a3482C9a73eD09426A0e0
+          - name: SECONDARY_SALE_ACCOUNT
+            value: 0x650e4b1719Cfa7665f7dC7fB59b19e244A6FB3e2
+          - name: DB_PWD
+            valueFrom:
+              secretKeyRef:
+                name: db
+                key: wbpwd
+          - name: BURN_OP_PRIV_KEY_HEX
+            valueFrom:
+              secretKeyRef:
+                name: privatekeyshex
+                key: burnop
+          - name: ASSET_PRIV_KEY_HEX
+            valueFrom:
+              secretKeyRef:
+                name: privatekeyshex
+                key: asset
+          - name: AUTH_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: auth
+          - name: XFER_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: xfer
+          - name: CHECKMAIL_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: checkmail
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: js-api
+  labels:
+    app: js-api
+  annotations:
+    cloud.google.com/neg: '{"exposed_ports": {"8080":{"name": "js-api"}}}'
+spec:
+  ports:
+  - port: 8080
+    protocol: TCP
+  selector:
+    app: js-api

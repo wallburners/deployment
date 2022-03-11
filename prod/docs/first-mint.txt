@@ -1,0 +1,6 @@
+Was done from truffle contract:
+ e = await wb.mint.estimateGas(1, 1);
+ gp = await web3.eth.getGasPrice();
+ t = await wb.mint(1, 1, {gas:e, gasPrice:gp});
+Tx is: 0x49ec4ff35f165db11ba41a9f223d663efb130eee7d2f5a5e0d79f32f7a5297e7
+Cost was: 0.001953238856353783 ETH

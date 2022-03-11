@@ -1,0 +1,1 @@
+Allo probes in the firewall from 35.191.0.0/16 and 130.211.0.0/22 to ports 8080 and 3000 so that healthchecks do not fail.

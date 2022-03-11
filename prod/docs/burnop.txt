@@ -1,0 +1,2 @@
+In eth project. The address is the burnop account one.
+PRIVATE_KEY_HEX=contractowner npx truffle exec grantburnoprole.js 0x505CC2ab2723c4Ae90AB440043314D6a6B6e3Fce --network=live
