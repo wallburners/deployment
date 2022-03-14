@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.4.9.4
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.4.10.2
         ports:
         - containerPort: 8080
         env:
