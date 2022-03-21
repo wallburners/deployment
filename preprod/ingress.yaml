@@ -43,6 +43,13 @@ spec:
             port:
               number: 8080
       - pathType: Prefix
+        path: "/api/v2/burntransfer"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
         path: "/api/v2/collector"
         backend:
           service:
