@@ -162,6 +162,13 @@ spec:
             port:
               number: 3000
       - pathType: Prefix
+        path: "/transfer"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
         path: "/work"
         backend:
           service:
