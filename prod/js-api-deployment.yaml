@@ -18,7 +18,7 @@ spec:
       - name: js-api
         ports:
         - containerPort: 8080
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.4.12.8
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.4.14.1
         env:
           - name: APP_ENV
             value: prod
