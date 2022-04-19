@@ -18,12 +18,14 @@ spec:
       - name: marketplace-web
         ports:
         - containerPort: 3000
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/marketplace-web:v1.0.2.1
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/marketplace-web:v1.1.0.2
         env:
           - name: API_URL
             value: https://pp.wallburners.art/api/v2
           - name: WB_ADDRESS
             value: 0x8bCf2B02573d158eff84a55cBEf28971A3140100
+          - name: WB_WALLET_ADDRESS_PRINT_ORDERS
+            value: 0x2FAaF977e7E7Ddb712472D5116217c0317997e98
 ---
 apiVersion: v1
 kind: Service
