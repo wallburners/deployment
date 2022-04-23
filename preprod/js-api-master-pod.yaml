@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.5.0.0
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.5.0.1
         resources:
           limits:
             ephemeral-storage: "4Gi"
@@ -73,6 +73,10 @@ spec:
         volumeMounts:
           - mountPath: "/assets"
             name: assets
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
       volumes:
         - name: assets
           persistentVolumeClaim:

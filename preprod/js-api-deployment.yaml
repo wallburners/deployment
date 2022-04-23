@@ -18,7 +18,7 @@ spec:
       - name: js-api
         ports:
         - containerPort: 8080
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.5.0.0
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.5.0.1
         env:
           - name: APP_ENV
             value: prod
@@ -62,6 +62,10 @@ spec:
               secretKeyRef:
                 name: appkeysb64
                 key: checkmail
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
 ---
 apiVersion: v1
 kind: Service
