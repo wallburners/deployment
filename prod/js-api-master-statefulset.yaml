@@ -66,6 +66,10 @@ spec:
         volumeMounts:
           - mountPath: "/assets"
             name: assets
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
       volumes:
         - name: assets
           persistentVolumeClaim:
