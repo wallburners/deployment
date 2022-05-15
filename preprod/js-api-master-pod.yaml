@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.5.0.1
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.5.2.0
         resources:
           limits:
             ephemeral-storage: "4Gi"
@@ -32,12 +32,8 @@ spec:
             value: /assets
           - name: WEB3_PROVIDER
             value: wss://ropsten.infura.io/ws/v3/f5987a8cc31f4cbf85109774f163904d
-          - name: WB_ADDRESS
-            value: 0x8bCf2B02573d158eff84a55cBEf28971A3140100
           - name: MAIL_SUPPORT
             value: support-preprod@wallburners.art
-          - name: SECONDARY_SALE_ACCOUNT
-            value: 0xdFc683c93CD467221d7E716dE0d19f8954e1f553
           - name: DB_PWD
             valueFrom:
               secretKeyRef:
