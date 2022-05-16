@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.5.0.1
+        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.5.2.0
         ports:
         - containerPort: 8080
         env:
@@ -27,10 +27,6 @@ spec:
             value: /assets
           - name: WEB3_PROVIDER
             value: wss://mainnet.infura.io/ws/v3/f5987a8cc31f4cbf85109774f163904d
-          - name: WB_ADDRESS
-            value: 0x81911bF1Df4c9a92f91a3482C9a73eD09426A0e0
-          - name: SECONDARY_SALE_ACCOUNT
-            value: 0x650e4b1719Cfa7665f7dC7fB59b19e244A6FB3e2
           - name: DB_PWD
             valueFrom:
               secretKeyRef:
