@@ -1,0 +1,9 @@
+Logging into aws
+aws ecr get-login-password --region eu-west-1 | docker login --username AWS --password-stdin 362602113494.dkr.ecr.eu-west-1.amazonaws.com
+
+Building the nginx image:
+docker build --pull --no-cache -t wallburners/nginx .
+docker tag wallburners/nginx:latest \
+    362602113494.dkr.ecr.eu-west-1.amazonaws.com/wallburners/nginx:latest
+docker push \
+    362602113494.dkr.ecr.eu-west-1.amazonaws.com/wallburners/nginx:latest

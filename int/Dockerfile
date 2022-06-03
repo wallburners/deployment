@@ -1,10 +1,10 @@
 FROM nginx:alpine
-COPY certificate.crt /certificate.crt
-COPY ca_bundle.crt /ca_bundle.crt
-COPY private.key /private.key
-RUN  cat /certificate.crt /ca_bundle.crt >/etc/nginx/int.wallburners.art.crt
-RUN  cp /private.key /etc/nginx/int.wallburners.art.key
-RUN  rm /certificate.crt /ca_bundle.crt /private.key
+COPY int.certificate.crt /int.certificate.crt
+COPY int.ca_bundle.crt /int.ca_bundle.crt
+COPY int.private.key /int.private.key
+RUN  cat /int.certificate.crt /int.ca_bundle.crt >/etc/nginx/int.wallburners.art.crt
+RUN  cp /int.private.key /etc/nginx/int.wallburners.art.key
+RUN  rm /int.certificate.crt /int.ca_bundle.crt /int.private.key
 COPY nginx-default.conf /etc/nginx/templates/default.conf.template
 RUN mkdir -p /var/www/html
 COPY index.html /var/www/html/index.html
