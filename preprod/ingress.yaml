@@ -18,6 +18,30 @@ metadata:
     networking.gke.io/v1beta1.FrontendConfig: "preprod-fe-config"
 spec:
   rules:
+  - host: "xfer.pp.wallburners.art"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/transfer"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/_next"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/api/v2/qr"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
   - host: "pp.wallburners.art"
     http:
       paths:
