@@ -227,3 +227,10 @@ spec:
             name: marketplace-web
             port:
               number: 3000
+      - pathType: Prefix
+        path: "/fr/artist"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
