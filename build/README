@@ -1,0 +1,44 @@
+* ssh-copy-id debian@vps-e92f2bb1.vps.ovh.net
+* aptitude install nftables
+  # cat /etc/nftables.conf
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter {
+        chain input {
+                type filter hook input priority 0;
+                # accept any localhost traffic
+                iif lo accept
+                # accept traffic originated from us
+                ct state established,related accept
+                # accept SSH, HTTP/S
+                tcp dport { 22, 80, 443 } ct state new accept
+                # accept neighbour discovery otherwise IPv6 connectivity breaks.
+                ip6 nexthdr icmpv6 icmpv6 type { nd-neighbor-solicit,  nd-router-advert, nd-neighbor-advert } accept
+                # count and drop any other traffic
+                counter drop
+        }
+        chain forward {
+                type filter hook forward priority 0;
+        }
+        chain output {
+                type filter hook output priority 0;
+        }
+}
+
+  systemctl enable nftables.service
+* aptitude install snapd
+  snap install core
+  snap install certbot --classic
+
+Get certificate with certbot on build:
+* sudo /snap/bin/certbot certonly --manual
+* Follow the instructions (it creates the files in /etc/letsencrypt/live/...)
+
+Install aws cli:
+* aptitude install unzip
+* curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+* unzip awscliv2.zip
+* sudo ./aws/install
+* To configure user (create a new one with KEY authentication): aws configure
