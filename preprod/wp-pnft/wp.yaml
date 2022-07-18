@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: wordpress
+spec:
+  serviceName: wordpress
+  selector:
+    matchLabels:
+      app: wordpress
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: wordpress
+    spec:
+      containers:
+      - name: wordpress
+        image: "php:latest-apache"
+        volumeMounts:
+        - name: wp-root
+          mountPath: /var/www/html
+  volumeClaimTemplates:
+  - metadata:
+      name: wp-root
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: csi-cinder
+      resources:
+        requests:
+          storage: 10Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wordpress
+spec:
+  selector:
+    app: wordpress
+  clusterIP: None
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
