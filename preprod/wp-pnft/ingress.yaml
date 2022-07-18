@@ -4,6 +4,11 @@ kind: Ingress
 metadata:
   name: ingress-pnft
 spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+      - personalnft.io
+    secretName: personalnft-io-tls
   rules:
   - host: "personalnft.io"
     http:
