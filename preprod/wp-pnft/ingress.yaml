@@ -7,10 +7,10 @@ spec:
   ingressClassName: nginx
   tls:
   - hosts:
-      - personalnft.io
-    secretName: personalnft-io-tls
+      - pp.personalnft.io
+    secretName: pp-personalnft-io-tls
   rules:
-  - host: "personalnft.io"
+  - host: "pp.personalnft.io"
     http:
       paths:
       - pathType: Prefix

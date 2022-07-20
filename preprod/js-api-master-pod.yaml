@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.6.1.0
+        image: antoinewallburners/js-api:v2.6.1.1
         resources:
           limits:
             ephemeral-storage: "4Gi"
@@ -84,8 +84,6 @@ metadata:
   labels:
     app: js-api-master
   name: js-api-master
-  annotations:
-    cloud.google.com/neg: '{"ingress": true}'
 spec:
   ports:
   - name: js-api-master

@@ -5,7 +5,7 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
-  storageClassName: premium-rwo
+  storageClassName: csi-cinder-classic
   resources:
     requests:
-      storage: 100Gi
+      storage: 15Gi
