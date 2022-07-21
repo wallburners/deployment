@@ -1,2 +1,0 @@
-This is needed to share the ip between wordpress and the app.
-This is also why the GKE cluster is in the same project as wordpress.

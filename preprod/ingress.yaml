@@ -36,6 +36,13 @@ spec:
             name: js-api
             port:
               number: 8080
+      - pathType: Prefix
+        path: "/.well-known"
+        backend:
+          service:
+            name: wordpress
+            port:
+              number: 80
   - host: "pp.wallburners.art"
     http:
       paths:
@@ -110,7 +117,14 @@ spec:
             port:
               number: 3000
       - pathType: Prefix
-        path: "/en/artist"
+        path: "/en"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/fr"
         backend:
           service:
             name: marketplace-web
@@ -124,13 +138,6 @@ spec:
             port:
               number: 3000
       - pathType: Prefix
-        path: "/en/collector"
-        backend:
-          service:
-            name: marketplace-web
-            port:
-              number: 3000
-      - pathType: Prefix
         path: "/curator"
         backend:
           service:
@@ -138,21 +145,7 @@ spec:
             port:
               number: 3000
       - pathType: Prefix
-        path: "/en/curator"
-        backend:
-          service:
-            name: marketplace-web
-            port:
-              number: 3000
-      - pathType: Prefix
         path: "/edition"
-        backend:
-          service:
-            name: marketplace-web
-            port:
-              number: 3000
-      - pathType: Prefix
-        path: "/en/edition"
         backend:
           service:
             name: marketplace-web
@@ -173,13 +166,6 @@ spec:
             port:
               number: 3000
       - pathType: Prefix
-        path: "/en/tag"
-        backend:
-          service:
-            name: marketplace-web
-            port:
-              number: 3000
-      - pathType: Prefix
         path: "/transfer"
         backend:
           service:
@@ -194,35 +180,7 @@ spec:
             port:
               number: 3000
       - pathType: Prefix
-        path: "/en/work"
-        backend:
-          service:
-            name: marketplace-web
-            port:
-              number: 3000
-      - pathType: Prefix
         path: "/_next"
-        backend:
-          service:
-            name: marketplace-web
-            port:
-              number: 3000
-      - pathType: Prefix
-        path: "/artist"
-        backend:
-          service:
-            name: marketplace-web
-            port:
-              number: 3000
-      - pathType: Prefix
-        path: "/en/artist"
-        backend:
-          service:
-            name: marketplace-web
-            port:
-              number: 3000
-      - pathType: Prefix
-        path: "/fr/artist"
         backend:
           service:
             name: marketplace-web
