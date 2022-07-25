@@ -1,6 +1,3 @@
--- Only on mysql-0
-CREATE USER 'replica'@'%' IDENTIFIED BY 'XXX';
-GRANT REPLICATION SLAVE ON *.* TO 'replica'@'%';
 
 -- On mysql-1
 CHANGE MASTER TO
@@ -11,7 +8,24 @@ CHANGE MASTER TO
   MASTER_USE_GTID = slave_pos,
   MASTER_CONNECT_RETRY=10;
 START SLAVE;
+-- On mysql-0
+CHANGE MASTER TO
+  MASTER_HOST='mysql-1.mysql',
+  MASTER_USER='replica',
+  MASTER_PASSWORD='XXX',
+  MASTER_PORT=3306,
+  MASTER_USE_GTID = slave_pos,
+  MASTER_CONNECT_RETRY=10;
+START SLAVE;
 
--- MUST drop user 'replica'@'%' when setting up second replication.
+-- Replication is not working at this stage. You need to run (only on mysql-0):
+CREATE USER 'replica'@'%' IDENTIFIED BY 'XXX';
+GRANT REPLICATION SLAVE ON *.* TO 'replica'@'%';
+
+CREATE DATABASE wallburners;
 CREATE USER 'wb'@'%' IDENTIFIED BY 'XXX';
 GRANT ALL ON wallburners.* to 'wb'@'%';
+
+CREATE DATABASE wordpress;
+CREATE USER 'wordpress'@'%' IDENTIFIED BY 'XXX';
+GRANT ALL ON wordpress.* to 'wordpress'@'%';

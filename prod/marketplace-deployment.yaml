@@ -18,7 +18,7 @@ spec:
       - name: marketplace-web
         ports:
         - containerPort: 3000
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/marketplace-web:v1.1.1.6
+        image: antoinewallburners/marketplace-web:v1.1.1.8
         env:
           - name: API_URL
             value: https://wallburners.art/api/v2
@@ -34,8 +34,6 @@ metadata:
   name: marketplace-web
   labels:
     app: marketplace-web
-  annotations:
-    cloud.google.com/neg: '{"exposed_ports": {"3000":{"name": "marketplace-web"}}}'
 spec:
   ports:
   - port: 3000

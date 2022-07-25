@@ -1,0 +1,195 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-preprod
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+      - xfer.wallburners.art
+    secretName: xfer-wallburners-art-tls
+  - hosts:
+      - wallburners.art
+    secretName: wallburners-art-tls
+  rules:
+  - host: "xfer.wallburners.art"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/transfer"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/_next"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/api/v2/qr"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/.well-known"
+        backend:
+          service:
+            name: wordpress
+            port:
+              number: 80
+  - host: "wallburners.art"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/api/v2"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/exclusive"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/api/v2/burnhost"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/api/v2/burntransfer"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/api/v2/collector"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/img"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/checkmail"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/demoQRCode"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/app"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/artist"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/en"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/fr"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/collector"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/curator"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/edition"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/me"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/tag"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/transfer"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/work"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/_next"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: wordpress
+            port:
+              number: 80

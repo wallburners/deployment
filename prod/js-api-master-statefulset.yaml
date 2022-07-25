@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: europe-west1-docker.pkg.dev/preprod-341321/wallburners/js-api:v2.6.0.5
+        image: antoinewallburners/js-api:v2.6.1.1
         ports:
         - containerPort: 8080
         env:
@@ -77,8 +77,6 @@ metadata:
   labels:
     app: js-api-master
   name: js-api-master
-  annotations:
-    cloud.google.com/neg: '{"exposed_ports": {"8080":{"name": "js-api-master"}}}'
 spec:
   ports:
   - name: js-api-master
