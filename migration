@@ -52,11 +52,11 @@ MONITORING:
 * Upgrade ingress with helm upgrade from ingress folder
 
 TODO:
-* Monitor disk occupation, SQL replication, certificates expiry, service (https).
-* Backup DB, assets and /var/www/html
+* Include rsync in deployed js-api and wordpress images
+* Change FROM on alerts.
 * Auto-renewal of certificates
 * Use kustomize to refactor prod and preprod
 * Anti-affinity
-* Monitor DB consistency.
+* Monitor DB consistency, service.
 * Goerli
 * App secret
