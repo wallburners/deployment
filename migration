@@ -1,0 +1,62 @@
+* Install nginx ingress: see ingress folder in github.com/wallburners/deployment project.
+
+* Create wallburners namespace
+  kubectl create namespace wallburners
+  kubectl config set-context --current --namespace=wallburners
+
+* Create secrets (including tls)
+  See docs/secrets for app secrets
+  kubectl create secret tls pp-wallburners-art-tls --key privkey.pem --cert fullchain.pem
+
+* Create DB
+  See docs/initdb
+* Load DB from dump
+  mysqldump -uroot -p wordpress >wp-db.sql
+* Update DB : 008, 009 and 010
+* Start js-api-master
+* Load assets
+  kubectl exec -i js-api-master-0 -- sh -c 'cd / && tar xzf -' < ./assets-2022-07-19.tgz
+  ./krsync -av --progress --stats js-api-master-0:/assets/ ./prod-assets
+  ./krsync -av --progress --stats ./prod-assets/ js-api-master-0:/assets
+* Start js-api & marketplace
+* Start wp
+* Load var/www/html
+  ssh antoine@34.65.126.184 -C 'tar czf - /var/www/html' >var-www-html.tar.gz
+  kubectl exec -i wordpress-0 -- sh -c 'cd / && tar xzf -' < ./var-www-html.tar.gz
+* Change DB used by WP:
+  sed -ibak 's/localhost/mysql/' /var/www/html/wp-config.php
+* Set site-app association:
+ cat > .well-known/apple-app-site-association
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+       {
+         "appIDs": [ "WD89548SXV.art.wallburners.view" ],
+         "paths": [ "/transfer/*" ],
+         "components": [
+           { "/": "/transfer/*", "comment": "Starting with transfer."}
+         ]
+       }
+     ]
+  }
+}
+* Start js-api & marketplace
+* Ingress
+* Test
+
+MONITORING:
+* Update secrets for db to set exporterdsn (and CREATE USER).
+* Install monitoring stack with helm install from monitoring folder
+* Upgrade DBs to include mysqld-exporter
+* Upgrade ingress with helm upgrade from ingress folder
+
+TODO:
+* Monitor disk occupation, SQL replication, certificates expiry, service (https).
+* Backup DB, assets and /var/www/html
+* Auto-renewal of certificates
+* Use kustomize to refactor prod and preprod
+* Anti-affinity
+* Monitor DB consistency.
+* Goerli
+* App secret

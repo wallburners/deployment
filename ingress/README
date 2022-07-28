@@ -1,0 +1,10 @@
+* Install nginx ingress
+- helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+- helm repo update
+- helm -f values.yaml -n ingress-nginx install ingress-nginx ingress-nginx/ingress-nginx --create-namespace
+
+If already installed, it can be updated with :
+- helm upgrade ingress-nginx ingress-nginx/ingress-nginx -f values.yaml -n ingress-nginx --create-namespace
+
+If you played with kubectl directly, you migth have to clean up your mess:
+- kubectl delete svc ingress-nginx-controller-metrics -n ingress-nginx
