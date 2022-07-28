@@ -39,6 +39,18 @@ spec:
             secretKeyRef:
               name: db
               key: replicapwd
+      - name: mysql-exporter
+        image: "prom/mysqld-exporter:latest"
+        ports:
+          - name: metrics
+            containerPort: 9104
+            protocol: TCP
+        env:
+        - name: DATA_SOURCE_NAME
+          valueFrom:
+            secretKeyRef:
+              name: db
+              key: exporterdsn
   volumeClaimTemplates:
   - metadata:
       name: mariadb-data
@@ -61,3 +73,16 @@ spec:
     - protocol: TCP
       port: 3306
       targetPort: 3306
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: mariadb
+spec:
+  podMetricsEndpoints:
+  - interval: 30s
+    port: metrics
+  namespaceSelector: {}
+  selector:
+    matchLabels:
+      app: mysql

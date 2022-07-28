@@ -29,3 +29,7 @@ GRANT ALL ON wallburners.* to 'wb'@'%';
 CREATE DATABASE wordpress;
 CREATE USER 'wordpress'@'%' IDENTIFIED BY 'XXX';
 GRANT ALL ON wordpress.* to 'wordpress'@'%';
+
+CREATE USER 'exporter'@'127.0.0.1' IDENTIFIED BY 'XXX';
+GRANT PROCESS, REPLICATION CLIENT, SLAVE MONITOR ON *.* TO 'exporter'@'127.0.0.1';
+GRANT SELECT ON performance_schema.* TO 'exporter'@'127.0.0.1';
