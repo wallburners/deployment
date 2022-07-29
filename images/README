@@ -1,0 +1,3 @@
+Images that are deployed but are not part of our "development".
+Examples:
+* WP with rsync for a better backup of /var/www/html

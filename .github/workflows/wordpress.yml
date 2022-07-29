@@ -1,0 +1,29 @@
+name: Builds wordpress image and pushes to docker hub
+permissions:
+  id-token: write
+  contents: read
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the master branch
+  push:
+    branches: [ master ]
+    tags: [ '*' ]
+    paths: [ 'images/*' ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - run: docker build --tag wallburners/wordpress:latest -f images/Dockerfile.wordpress .
+        name: builds wordpress image
+
+      - name: Push latest to Docker Hub
+        run: |
+          echo ${{ secrets.DOCKERHUB_ACCESS_TOKEN }} | docker login -uantoinewallburners --password-stdin
+          docker tag wallburners/js-api:latest antoinewallburners/js-api:latest
+          docker push antoinewallburners/js-api:latest

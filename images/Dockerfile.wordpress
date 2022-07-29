@@ -1,0 +1,4 @@
+FROM wordpress:latest
+RUN apt-get update; \
+    apt-get install rsync; \
+    rm -rf /var/lib/apt/lists/*;
