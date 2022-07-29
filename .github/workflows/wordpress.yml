@@ -1,4 +1,4 @@
-name: Builds wordpress image and pushes to docker hub
+name: Wordpress
 permissions:
   id-token: write
   contents: read
@@ -25,5 +25,5 @@ jobs:
       - name: Push latest to Docker Hub
         run: |
           echo ${{ secrets.DOCKERHUB_ACCESS_TOKEN }} | docker login -uantoinewallburners --password-stdin
-          docker tag wallburners/js-api:latest antoinewallburners/wordpress:latest
+          docker tag wallburners/wordpress:latest antoinewallburners/wordpress:latest
           docker push antoinewallburners/wordpress:latest
