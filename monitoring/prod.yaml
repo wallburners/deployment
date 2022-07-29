@@ -1,0 +1,9 @@
+alertmanager:
+  config:
+    receivers:
+      - name: 'email'
+        email_configs:
+          - to: 'admin@wallburners.art'
+            from: 'no-reply@wallburners.art'
+            smarthost: 'smtp-relay.gmail.com:587'
+            hello: 'wallburners.art'

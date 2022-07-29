@@ -52,7 +52,7 @@ alertmanager:
     receivers:
       - name: 'email'
         email_configs:
-          - to: 'antoine@wallburners.art'
+          - to: 'admin@wallburners.art'
             from: 'pp-no-reply@wallburners.art'
             smarthost: 'smtp-relay.gmail.com:587'
             hello: 'wallburners.art'
