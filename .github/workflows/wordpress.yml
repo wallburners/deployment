@@ -25,5 +25,5 @@ jobs:
       - name: Push latest to Docker Hub
         run: |
           echo ${{ secrets.DOCKERHUB_ACCESS_TOKEN }} | docker login -uantoinewallburners --password-stdin
-          docker tag wallburners/js-api:latest antoinewallburners/js-api:latest
-          docker push antoinewallburners/js-api:latest
+          docker tag wallburners/js-api:latest antoinewallburners/wordpress:latest
+          docker push antoinewallburners/wordpress:latest
