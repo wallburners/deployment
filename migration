@@ -57,7 +57,6 @@ WP breaks MySQL replication:
 * wp.yaml includes CronJob to run.
 
 TODO:
-* Include rsync in deployed js-api and wordpress images
 * Auto-renewal of certificates
 * Use kustomize to refactor prod and preprod
 * Anti-affinity
