@@ -41,3 +41,22 @@ spec:
     - protocol: TCP
       port: 80
       targetPort: 80
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: wp-cron
+spec:
+  schedule: "2 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: wp-cron
+            image: busybox
+            command:
+            - /bin/sh
+            - -c
+            - date; wget -O - 'http://wordpress/wp-cron.php?doing_wp_cron'
+          restartPolicy: OnFailure

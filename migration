@@ -51,6 +51,11 @@ MONITORING:
 * Upgrade DBs to include mysqld-exporter
 * Upgrade ingress with helm upgrade from ingress folder
 
+WP breaks MySQL replication:
+* Only on wallburners (personalnft DB is not replicated).
+* Add define('DISABLE_WP_CRON', true) to wp-config.php
+* wp.yaml includes CronJob to run.
+
 TODO:
 * Include rsync in deployed js-api and wordpress images
 * Change FROM on alerts.
