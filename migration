@@ -55,6 +55,7 @@ WP breaks MySQL replication:
 * Only on wallburners (personalnft DB is not replicated).
 * Add define('DISABLE_WP_CRON', true) to wp-config.php
 * wp.yaml includes CronJob to run.
+* Try with ClusterIP for the svc : mysqlwp
 
 TODO:
 * Auto-renewal of certificates
