@@ -81,6 +81,7 @@ metadata:
 spec:
   selector:
     app: mysql
+  sessionAffinity: ClientIP
   ports:
     - protocol: TCP
       port: 3306
