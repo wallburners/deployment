@@ -1,6 +1,30 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
+  name: ingress-meta-preprod
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /api/v2/erc721meta/$1
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+      - pp.wallburners.art
+    secretName: pp-wallburners-art-tls
+  rules:
+  - host: "pp.wallburners.art"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/meta/(.*)"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
   name: ingress-preprod
 spec:
   ingressClassName: nginx
