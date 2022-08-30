@@ -18,7 +18,7 @@ spec:
       - name: marketplace-web
         ports:
         - containerPort: 3000
-        image: antoinewallburners/marketplace-web:v1.2.0.0
+        image: antoinewallburners/marketplace-web:v1.2.0.1
         env:
           - name: API_URL
             value: https://pp.wallburners.art/api/v2
