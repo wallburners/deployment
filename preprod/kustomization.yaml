@@ -1,0 +1,54 @@
+resources:
+- ../base
+patches:
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: ingress-pnft
+    patch: |-
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - pp.personalnft.io
+            secretName: pp-personalnft-io-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: pp.personalnft.io
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: ingress-meta
+    patch: |-
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - pp.wallburners.art
+            secretName: pp-wallburners-art-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: pp.wallburners.art
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: ingress
+    patch: |-
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - xfer.pp.wallburners.art
+            secretName: xfer-pp-wallburners-art-tls
+          - hosts:
+              - pp.wallburners.art
+            secretName: pp-wallburners-art-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: xfer.pp.wallburners.art
+      - op: replace
+        path: /spec/rules/1/host
+        value: pp.wallburners.art

@@ -2,16 +2,18 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-meta
+  namespace: wallburners
   annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
     nginx.ingress.kubernetes.io/rewrite-target: /api/v2/erc721meta/$1
 spec:
   ingressClassName: nginx
   tls:
   - hosts:
-      - pp.wallburners.art
-    secretName: pp-wallburners-art-tls
+      - wallburners.art
+    secretName: wallburners-art-tls
   rules:
-  - host: "pp.wallburners.art"
+  - host: "wallburners.art"
     http:
       paths:
       - pathType: Prefix
@@ -26,17 +28,21 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress
+  namespace: wallburners
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    kubernetes.io/ingress.class: "nginx"
 spec:
   ingressClassName: nginx
   tls:
   - hosts:
-      - xfer.pp.wallburners.art
-    secretName: xfer-pp-wallburners-art-tls
+      - xfer.wallburners.art
+    secretName: xfer-wallburners-art-tls
   - hosts:
-      - pp.wallburners.art
-    secretName: pp-wallburners-art-tls
+      - wallburners.art
+    secretName: wallburners-art-tls
   rules:
-  - host: "xfer.pp.wallburners.art"
+  - host: "xfer.wallburners.art"
     http:
       paths:
       - pathType: Prefix
@@ -67,7 +73,7 @@ spec:
             name: wordpress
             port:
               number: 80
-  - host: "pp.wallburners.art"
+  - host: "wallburners.art"
     http:
       paths:
       - pathType: Prefix

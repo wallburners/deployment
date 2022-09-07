@@ -3,14 +3,17 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-pnft
+  namespace: personalnft
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
 spec:
   ingressClassName: nginx
   tls:
   - hosts:
-      - pp.personalnft.io
-    secretName: pp-personalnft-io-tls
+      - personalnft.io
+    secretName: personalnft-io-tls
   rules:
-  - host: "pp.personalnft.io"
+  - host: "personalnft.io"
     http:
       paths:
       - pathType: Prefix

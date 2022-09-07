@@ -57,8 +57,11 @@ WP breaks MySQL replication:
 * wp.yaml includes CronJob to run.
 * Try with ClusterIP for the svc : mysqlwp
 
+Cert-manager install:
+* kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.9.1/cert-manager.yaml
+* kubectl apply -k preprod
+
 TODO:
-* Auto-renewal of certificates
 * Use kustomize to refactor prod and preprod
 * Anti-affinity
 * Monitor DB consistency, service.
