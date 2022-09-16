@@ -2,3 +2,4 @@ resources:
 - cluster-issuer.yaml
 - pnft-ingress.yaml
 - wb-ingress.yaml
+- db-statefulset.yaml

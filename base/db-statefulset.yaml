@@ -22,7 +22,7 @@ spec:
         command:
           - bash
           - -c
-          - "echo -e \"[mysqld]\nlog-bin\nserver_id=$(( ${HOSTNAME#mysql-} + 1))\" >/etc/mysql/mariadb.conf.d/51-server.cnf && docker-entrypoint.sh mysqld"
+          - "echo -e \"[mysqld]\nlog-bin\nmax_binlog_size=10485760\nexpire_logs_days=10\nserver_id=$(( ${HOSTNAME#mysql-} + 1))\" >/etc/mysql/mariadb.conf.d/51-server.cnf && docker-entrypoint.sh mysqld"
         env:
         - name: MARIADB_ROOT_PASSWORD
           valueFrom:
