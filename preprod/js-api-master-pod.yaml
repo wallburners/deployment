@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: antoinewallburners/js-api:v2.10.0.0
+        image: antoinewallburners/js-api:v2.10.0.2
         resources:
           limits:
             ephemeral-storage: "4Gi"
@@ -31,7 +31,7 @@ spec:
           - name: ASSET_FOLDER
             value: /assets
           - name: WEB3_PROVIDER
-            value: wss://ropsten.infura.io/ws/v3/f5987a8cc31f4cbf85109774f163904d
+            value: wss://sepolia.infura.io/ws/v3/ef3b43fd25fd49b2af6eac021cf5f265
           - name: MAIL_SUPPORT
             value: support-preprod@wallburners.art
           - name: DB_PWD
