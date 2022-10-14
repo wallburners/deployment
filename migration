@@ -65,5 +65,4 @@ TODO:
 * Use kustomize to refactor prod and preprod
 * Anti-affinity
 * Monitor DB consistency, service.
-* Goerli
 * App secret
