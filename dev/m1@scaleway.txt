@@ -8,8 +8,11 @@ sudo hdiutil attach nomachine.dmg
 sudo installer -package /Volumes/NoMachine/NoMachine.pkg -target /
 sudo hdiutil detach /Volumes/NoMachine
 
-brew install tccutil
-sudo /opt/homebrew/bin/tccutil -i com.nomachine.nxnode
+# For this to work, you need SIP disabled, which requires
+# physical access :
+# brew install tccutil
+# sudo /opt/homebrew/bin/tccutil -i com.nomachine.nxnode
+Use VNC to login and add nomachine to accessibility databases (system prefs)
 
 curl -o node.pkg 'https://nodejs.org/dist/v18.8.0/node-v18.8.0.pkg'
 sudo installer -pkg node.pkg -target /
