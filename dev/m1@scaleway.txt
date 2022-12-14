@@ -1,3 +1,7 @@
+LOCAL: eval `ssh-agent`
+LOCAL: ssh-add ~/.ssh/id_ed25519
+LOCAL: ssh -A m1@XXX.XXX.XXX.XXX
+
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 # As dictated by previous step:
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
@@ -21,11 +25,34 @@ brew install cocoapods
 echo 'export NODE_OPTIONS=--openssl-legacy-provider' >>~/.zprofile
 echo 'export LANG=en_US.UTF-8' >>~/.zprofile
 
-LOCAL: eval `ssh-agent`
-LOCAL: ssh-add  ~/.ssh/id_ed25519
-LOCAL: ssh -A m1@....
+# logout/log back in to get profile updates
 
 git clone git@github.com:wallburners/mobile-app.git
 
-yarn install
+cd mobile-app
+npx yarn install
 cd ios && pod install
+
+XCode setup:
+* XCode > Preferences > Accounts:
+  * Create new account with AppleID
+
+./run ios
+
+XCode build (you must run CLI build once or you get complaints about missing plist files):
+* Product > Destination > Any iOS Device
+* Product > Clean Build Folder
+
+In case of complaints that entitlement files are missing, go to project
+settings>BuildSettings>Signing>Code Signing Entitlements and remove the paths
+from the Debug and Release settings.
+
+In case you need to renew a build certificate for the github actions, it's
+here: https://docs.github.com/en/actions/deployment/deploying-xcode-applications/installing-an-apple-certificate-on-macos-runners-for-xcode-development
+
+There are two exclusive options to sign code:
+* Automatic signing: you must login on the build machine with your Apple ID.
+  => NOT VIABLE FOR CI.
+  https://www.testdevlab.com/blog/xcode-provisioning-profile-automation-for-ci
+* Manual signing: certificates and provisioning profiles are provided manually.
+  https://docs.github.com/en/actions/deployment/deploying-xcode-applications/installing-an-apple-certificate-on-macos-runners-for-xcode-development
