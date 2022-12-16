@@ -31,7 +31,6 @@ metadata:
   namespace: wallburners
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt
-    kubernetes.io/ingress.class: "nginx"
 spec:
   ingressClassName: nginx
   tls:
