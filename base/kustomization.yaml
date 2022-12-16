@@ -3,3 +3,4 @@ resources:
 - pnft-ingress.yaml
 - wb-ingress.yaml
 - db-statefulset.yaml
+- assets-volume.yaml

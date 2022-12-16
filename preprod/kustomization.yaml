@@ -52,3 +52,11 @@ patches:
       - op: replace
         path: /spec/rules/1/host
         value: pp.wallburners.art
+  - target:
+      version: v1
+      kind: PersistentVolumeClaim
+      name: assets
+    patch: |-
+      - op: replace
+        path: /spec/resources/requests/storage
+        value: 15Gi
