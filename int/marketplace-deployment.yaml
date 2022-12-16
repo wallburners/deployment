@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marketplace-web
+  labels:
+    app: marketplace-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: marketplace-web
+  template:
+    metadata:
+      labels:
+        app: marketplace-web
+    spec:
+      containers:
+      - name: marketplace-web
+        ports:
+        - containerPort: 3000
+        image: antoinewallburners/marketplace-web:v1.2.1.1
+        env:
+          - name: API_URL
+            value: https://int.wallburners.art/api/v2
+          - name: APP_ENV
+            value: INT
+          - name: WB_WALLET_ADDRESS_PRINT_ORDERS
+            value: 0x1AF9C515Bb01CFa5f5002aE8b04F0c9161D23765
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: marketplace-web
+  labels:
+    app: marketplace-web
+spec:
+  ports:
+  - port: 3000
+    protocol: TCP
+  selector:
+    app: marketplace-web

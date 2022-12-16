@@ -1,0 +1,78 @@
+resources:
+- ../base
+- js-api.yaml
+- marketplace-deployment.yaml
+patchesStrategicMerge:
+- |-
+  $patch: delete
+  apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    name: ingress-pnft
+    namespace: personalnft
+- |-
+  $patch: delete
+  apiVersion: v1
+  kind: Service
+  metadata:
+    name: mysqlwp
+patches:
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: ingress-meta
+    patch: |-
+      - op: replace
+        path: /metadata/namespace
+        value: integration
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - int.wallburners.art
+            secretName: int-wallburners-art-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: int.wallburners.art
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: ingress
+    patch: |-
+      - op: replace
+        path: /metadata/namespace
+        value: integration
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - xfer.int.wallburners.art
+            secretName: xfer-int-wallburners-art-tls
+          - hosts:
+              - int.wallburners.art
+            secretName: int-wallburners-art-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: xfer.int.wallburners.art
+      - op: replace
+        path: /spec/rules/1/host
+        value: int.wallburners.art
+  - target:
+      group: apps
+      version: v1
+      kind: StatefulSet
+      name: mysql
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target:
+      version: v1
+      kind: PersistentVolumeClaim
+      name: assets
+    patch: |-
+      - op: replace
+        path: /spec/resources/requests/storage
+        value: 5Gi
