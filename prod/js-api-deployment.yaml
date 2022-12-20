@@ -18,7 +18,7 @@ spec:
       - name: js-api
         ports:
         - containerPort: 8080
-        image: antoinewallburners/js-api:v2.10.0.2
+        image: antoinewallburners/js-api:v2.11.0.2
         env:
           - name: APP_ENV
             value: prod
@@ -26,6 +26,10 @@ spec:
             value: https://wallburners.art
           - name: WEB3_PROVIDER
             value: wss://mainnet.infura.io/ws/v3/f5987a8cc31f4cbf85109774f163904d
+          - name: SQUARE_APPID
+            value: sq0idp-LaJMjPNAZDO9kvHJCQ79fQ
+          - name: SQUARE_LOCATIONID
+            value: L1YEEPRSB0FYY
           - name: DB_PWD
             valueFrom:
               secretKeyRef:
@@ -56,6 +60,21 @@ spec:
               secretKeyRef:
                 name: appkeysb64
                 key: checkmail
+          - name: PAYMENT_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: payment
+          - name: ATTACH_WALLET_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: attach_wallet
+          - name: SQUARE_ACCESSTOKEN
+            valueFrom:
+              secretKeyRef:
+                name: thirdparty
+                key: square_accesstoken
         livenessProbe:
           httpGet:
             path: /
