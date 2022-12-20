@@ -18,10 +18,12 @@ spec:
       - name: marketplace-web
         ports:
         - containerPort: 3000
-        image: antoinewallburners/marketplace-web:v1.2.1.1
+        image: antoinewallburners/marketplace-web:v1.3.0.4
         env:
           - name: API_URL
             value: https://pp.wallburners.art/api/v2
+          - name: APP_ENV
+            value: PREPROD
           - name: WB_WALLET_ADDRESS_PRINT_ORDERS
             value: 0x2FAaF977e7E7Ddb712472D5116217c0317997e98
 ---
