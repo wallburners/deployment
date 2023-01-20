@@ -2,6 +2,14 @@ resources:
 - ../base
 patches:
   - target:
+      version: v1
+      kind: PersistentVolumeClaim
+      name: assets
+    patch: |-
+      - op: replace
+        path: /spec/resources/requests/storage
+        value: 15Gi
+  - target:
       group: networking.k8s.io
       version: v1
       kind: Ingress
@@ -53,10 +61,38 @@ patches:
         path: /spec/rules/1/host
         value: pp.wallburners.art
   - target:
+      group: networking.k8s.io
       version: v1
-      kind: PersistentVolumeClaim
-      name: assets
+      kind: Ingress
+      name: 99cams-ingress-meta
     patch: |-
       - op: replace
-        path: /spec/resources/requests/storage
-        value: 15Gi
+        path: /spec/tls
+        value:
+          - hosts:
+              - pp.99cameras.club
+            secretName: pp-99cameras-club-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: pp.99cameras.club
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: 99cams-ingress
+    patch: |-
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - xfer.pp.99cameras.club
+            secretName: xfer-pp-99cameras-club-tls
+          - hosts:
+              - pp.99cameras.club
+            secretName: pp-99cameras-club-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: xfer.pp.99cameras.club
+      - op: replace
+        path: /spec/rules/1/host
+        value: pp.99cameras.club

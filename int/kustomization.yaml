@@ -18,6 +18,23 @@ patchesStrategicMerge:
     name: mysqlwp
 patches:
   - target:
+      group: apps
+      version: v1
+      kind: StatefulSet
+      name: mysql
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target:
+      version: v1
+      kind: PersistentVolumeClaim
+      name: assets
+    patch: |-
+      - op: replace
+        path: /spec/resources/requests/storage
+        value: 5Gi
+  - target:
       group: networking.k8s.io
       version: v1
       kind: Ingress
@@ -60,19 +77,44 @@ patches:
         path: /spec/rules/1/host
         value: int.wallburners.art
   - target:
-      group: apps
+      group: networking.k8s.io
       version: v1
-      kind: StatefulSet
-      name: mysql
+      kind: Ingress
+      name: 99cams-ingress-meta
     patch: |-
       - op: replace
-        path: /spec/replicas
-        value: 1
+        path: /metadata/namespace
+        value: integration
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - int.99cameras.club
+            secretName: int-99cameras-club-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: int.99cameras.club
   - target:
+      group: networking.k8s.io
       version: v1
-      kind: PersistentVolumeClaim
-      name: assets
+      kind: Ingress
+      name: 99cams-ingress
     patch: |-
       - op: replace
-        path: /spec/resources/requests/storage
-        value: 5Gi
+        path: /metadata/namespace
+        value: integration
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - xfer.int.99cameras.club
+            secretName: xfer-int-99cameras-club-tls
+          - hosts:
+              - int.99cameras.club
+            secretName: int-99cameras-club-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: xfer.int.99cameras.club
+      - op: replace
+        path: /spec/rules/1/host
+        value: int.99cameras.club
