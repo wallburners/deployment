@@ -33,7 +33,7 @@ patches:
     patch: |-
       - op: replace
         path: /spec/resources/requests/storage
-        value: 5Gi
+        value: 15Gi
   - target:
       group: networking.k8s.io
       version: v1
