@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: antoinewallburners/js-api:v2.11.0.2
+        image: antoinewallburners/js-api:v2.11.1.1
         ports:
         - containerPort: 8080
         env:
@@ -76,6 +76,11 @@ spec:
               secretKeyRef:
                 name: thirdparty
                 key: square_accesstoken
+          - name: MAIL_PWD
+            valueFrom:
+              secretKeyRef:
+                name: thirdparty
+                key: sendinblue_pwd
           - name: APP_SECRET_B64
             value: VTJeaGTPdahsavSezH9FpMhcyKZxXM2xaUlcL0EbhK4
         volumeMounts:
