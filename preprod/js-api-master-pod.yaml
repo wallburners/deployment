@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: antoinewallburners/js-api:v2.11.2.5
+        image: antoinewallburners/js-api:v2.12.0.0
         resources:
           limits:
             ephemeral-storage: "4Gi"
@@ -32,8 +32,6 @@ spec:
             value: /assets
           - name: WEB3_PROVIDER
             value: wss://sepolia.infura.io/ws/v3/ef3b43fd25fd49b2af6eac021cf5f265
-          - name: MAIL_SUPPORT
-            value: support-preprod@wallburners.art
           - name: SQUARE_APPID
             value: sandbox-sq0idb-zIh_gOenrkZDlYT_xbsaeA
           - name: SQUARE_LOCATIONID
@@ -80,6 +78,11 @@ spec:
               secretKeyRef:
                 name: appkeysb64
                 key: attach_wallet
+          - name: LOST_PASSWORD_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: lost_password
           - name: SQUARE_ACCESSTOKEN
             valueFrom:
               secretKeyRef:
