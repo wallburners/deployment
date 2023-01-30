@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: antoinewallburners/js-api:v2.11.2.5
+        image: antoinewallburners/js-api:v2.12.0.0
         ports:
         - containerPort: 8080
         env:
@@ -71,6 +71,11 @@ spec:
               secretKeyRef:
                 name: appkeysb64
                 key: attach_wallet
+          - name: LOST_PASSWORD_SECRET_B64
+            valueFrom:
+              secretKeyRef:
+                name: appkeysb64
+                key: lost_password
           - name: SQUARE_ACCESSTOKEN
             valueFrom:
               secretKeyRef:
