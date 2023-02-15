@@ -216,6 +216,20 @@ spec:
             port:
               number: 3000
       - pathType: Prefix
+        path: "/lostpassword"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/signup"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
         path: "/"
         backend:
           service:
