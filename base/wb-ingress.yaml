@@ -66,12 +66,19 @@ spec:
             port:
               number: 8080
       - pathType: Prefix
-        path: "/.well-known"
+        path: "/.well-known/apple-app-site-association"
         backend:
           service:
-            name: wordpress
+            name: js-api
             port:
-              number: 80
+              number: 8080
+      - pathType: Prefix
+        path: "/.well-known/assetlinks.json"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
   - host: "wallburners.art"
     http:
       paths:

@@ -72,6 +72,13 @@ spec:
             name: js-api
             port:
               number: 8080
+      - pathType: Prefix
+        path: "/.well-known/assetlinks.json"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
   - host: "mp.99cameras.club"
     http:
       paths:
