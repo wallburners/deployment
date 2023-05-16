@@ -243,3 +243,18 @@ spec:
             name: wordpress
             port:
               number: 80
+      # Uploads from BO should go to master
+      - pathType: Prefix
+        path: "/api/v2/work/admin"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/api/v2/edition/admin"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
