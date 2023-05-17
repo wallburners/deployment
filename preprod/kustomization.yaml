@@ -60,6 +60,7 @@ patches:
       - op: replace
         path: /spec/rules/1/host
         value: pp.wallburners.art
+  # 99 cameras
   - target:
       group: networking.k8s.io
       version: v1
@@ -96,3 +97,40 @@ patches:
       - op: replace
         path: /spec/rules/1/host
         value: pp.99cameras.club
+  # Moonspace
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: moonspace-ingress-meta
+    patch: |-
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - pp.moonspace.io
+            secretName: pp-moonspace-io-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: pp.moonspace.io
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: moonspace-ingress
+    patch: |-
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - xfer.pp.moonspace.io
+            secretName: xfer-pp-moonspace-io-tls
+          - hosts:
+              - pp.moonspace.io
+            secretName: pp-moonspace-io-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: xfer.pp.moonspace.io
+      - op: replace
+        path: /spec/rules/1/host
+        value: pp.moonspace.io

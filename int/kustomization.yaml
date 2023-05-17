@@ -76,6 +76,7 @@ patches:
       - op: replace
         path: /spec/rules/1/host
         value: int.wallburners.art
+  # 99 cameras club
   - target:
       group: networking.k8s.io
       version: v1
@@ -118,3 +119,46 @@ patches:
       - op: replace
         path: /spec/rules/1/host
         value: int.99cameras.club
+  # Moonspace
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: moonspace-ingress-meta
+    patch: |-
+      - op: replace
+        path: /metadata/namespace
+        value: integration
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - int.moonspace.io
+            secretName: int-moonspace-io-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: int.moonspace.io
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: moonspace-ingress
+    patch: |-
+      - op: replace
+        path: /metadata/namespace
+        value: integration
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - xfer.int.moonspace.io
+            secretName: xfer-int-moonspace-io-tls
+          - hosts:
+              - int.moonspace.io
+            secretName: int-moonspace-io-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: xfer.int.moonspace.io
+      - op: replace
+        path: /spec/rules/1/host
+        value: int.moonspace.io

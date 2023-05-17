@@ -1,7 +1,8 @@
 resources:
+- db-statefulset.yaml
+- assets-volume.yaml
 - cluster-issuer.yaml
 - pnft-ingress.yaml
 - wb-ingress.yaml
 - 99cams-ingress.yaml
-- db-statefulset.yaml
-- assets-volume.yaml
+- moonspace-ingress.yaml
