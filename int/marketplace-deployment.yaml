@@ -20,12 +20,8 @@ spec:
         - containerPort: 3000
         image: antoinewallburners/marketplace-web:latest
         env:
-          - name: API_URL
-            value: https://int.wallburners.art/api/v2
           - name: APP_ENV
             value: INT
-          - name: WB_WALLET_ADDRESS_PRINT_ORDERS
-            value: 0x1AF9C515Bb01CFa5f5002aE8b04F0c9161D23765
 ---
 apiVersion: v1
 kind: Service
