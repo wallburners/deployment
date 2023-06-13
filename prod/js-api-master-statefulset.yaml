@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: antoinewallburners/js-api:v2.14.0.0
+        image: antoinewallburners/js-api:v2.14.0.4
         ports:
         - containerPort: 8080
         env:
@@ -31,6 +31,8 @@ spec:
             value: sq0idp-LaJMjPNAZDO9kvHJCQ79fQ
           - name: SQUARE_LOCATIONID
             value: L1YEEPRSB0FYY
+          - name: GEN_INVOICE
+            value: "true"
           - name: DB_PWD
             valueFrom:
               secretKeyRef:

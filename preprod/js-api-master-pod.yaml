@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: antoinewallburners/js-api:v2.14.0.0
+        image: antoinewallburners/js-api:v2.14.0.4
         resources:
           limits:
             ephemeral-storage: "4Gi"
@@ -36,6 +36,8 @@ spec:
             value: sandbox-sq0idb-zIh_gOenrkZDlYT_xbsaeA
           - name: SQUARE_LOCATIONID
             value: LNCZ2XZHZA8P3
+          - name: GEN_INVOICE
+            value: "true"
           - name: DB_PWD
             valueFrom:
               secretKeyRef:
