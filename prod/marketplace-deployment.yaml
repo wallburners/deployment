@@ -18,7 +18,7 @@ spec:
       - name: marketplace-web
         ports:
         - containerPort: 3000
-        image: antoinewallburners/marketplace-web:v1.3.3.4
+        image: antoinewallburners/marketplace-web:v1.3.3.5
         env:
           - name: APP_ENV
             value: PROD
