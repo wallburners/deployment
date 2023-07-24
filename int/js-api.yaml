@@ -29,17 +29,25 @@ spec:
               secretKeyRef:
                 name: db
                 key: wbpwd
+          - name: GOOGLE_APPLICATION_CREDENTIALS
+            value: /etc/pnft/secrets/play-integrity-service-account.json
+        volumeMounts:
+          - name: pnft-secrets
+            mountPath: /etc/pnft/secrets
+            readOnly: true
+          - mountPath: "/app/sample-assets"
+            name: assets
         livenessProbe:
           httpGet:
             path: /
             port: 8080
-        volumeMounts:
-          - mountPath: "/app/sample-assets"
-            name: assets
       volumes:
         - name: assets
           persistentVolumeClaim:
             claimName: assets
+        - name: pnft-secrets
+          secret:
+            secretName: pnft-secrets
 ---
 apiVersion: v1
 kind: Service
