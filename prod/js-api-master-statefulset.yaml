@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: antoinewallburners/js-api:v2.15.1.2
+        image: antoinewallburners/js-api:v2.15.1.3
         ports:
         - containerPort: 8080
         env:
@@ -90,7 +90,12 @@ spec:
                 key: sendinblue_pwd
           - name: APP_SECRET_B64
             value: VTJeaGTPdahsavSezH9FpMhcyKZxXM2xaUlcL0EbhK4
+          - name: GOOGLE_APPLICATION_CREDENTIALS
+            value: /etc/pnft/secrets/play-integrity-service-account.json
         volumeMounts:
+          - name: pnft-secrets
+            mountPath: /etc/pnft/secrets
+            readOnly: true
           - mountPath: "/assets"
             name: assets
         livenessProbe:
@@ -101,6 +106,9 @@ spec:
         - name: assets
           persistentVolumeClaim:
             claimName: assets
+        - name: pnft-secrets
+          secret:
+            secretName: pnft-secrets
 ---
 apiVersion: v1
 kind: Service
