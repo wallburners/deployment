@@ -18,7 +18,7 @@ spec:
       - name: js-api
         ports:
         - containerPort: 8080
-        image: antoinewallburners/js-api:v2.15.1.4
+        image: antoinewallburners/js-api:v2.15.1.5
         env:
           - name: APP_ENV
             value: prod
