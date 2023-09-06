@@ -61,6 +61,12 @@ Cert-manager install:
 * kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.9.1/cert-manager.yaml
 * kubectl apply -k preprod
 
+Migration pnft -> ownlee (WP):
+* Deploy new ingree (in pnft-ingress) to have SSL ccert and accept connections to ownlee.me
+* Log into WP backoffice and change:
+  * Front page (in Settings>Reading)
+  * Title, Tagline and URLs (in Settings>General)
+
 TODO:
 * Use kustomize to refactor prod and preprod
 * Anti-affinity

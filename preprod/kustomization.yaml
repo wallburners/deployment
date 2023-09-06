@@ -28,6 +28,21 @@ patches:
       group: networking.k8s.io
       version: v1
       kind: Ingress
+      name: ingress-ownlee
+    patch: |-
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - pp.ownlee.me
+            secretName: pp-ownlee-me-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: pp.ownlee.me
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
       name: ingress-meta
     patch: |-
       - op: replace

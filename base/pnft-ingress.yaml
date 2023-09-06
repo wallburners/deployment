@@ -1,4 +1,6 @@
 ---
+#  We need to keep that or connections to https://personalnft.io will start
+# failing (invalid SSL) and redirects to https://ownlee.me will stop working.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -14,6 +16,34 @@ spec:
     secretName: personalnft-io-tls
   rules:
   - host: "personalnft.io"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: wordpress
+            port:
+              number: 80
+---
+#  Yes, everything (including namespace) should be renamed ownlee for easier
+# maintenance, but this is a lot of work and risks and not worth it, so we just
+# change the domaain...
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-ownlee
+  namespace: personalnft
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+      - ownlee.me
+    secretName: ownlee-me-tls
+  rules:
+  - host: "ownlee.me"
     http:
       paths:
       - pathType: Prefix
