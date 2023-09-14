@@ -40,7 +40,7 @@ spec:
               name: db
               key: replicapwd
       - name: mysql-exporter
-        image: "prom/mysqld-exporter:latest"
+        image: "prom/mysqld-exporter:v0.14.0"
         ports:
           - name: metrics
             containerPort: 9104
