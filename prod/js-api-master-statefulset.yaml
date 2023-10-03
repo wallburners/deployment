@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: antoinewallburners/js-api:v2.15.1.11
+        image: antoinewallburners/js-api:v2.15.1.12
         ports:
         - containerPort: 8080
         env:
