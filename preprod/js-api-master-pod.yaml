@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: js-api-master
-        image: antoinewallburners/js-api:v2.15.1.14
+        image: antoinewallburners/js-api:v2.15.1.15
         resources:
           limits:
             ephemeral-storage: "4Gi"
