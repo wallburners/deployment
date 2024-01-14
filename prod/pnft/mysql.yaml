@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: mysql
-        image: "mariadb:latest"
+        image: "mariadb:10"
         volumeMounts:
         - name: mariadb-data
           mountPath: /var/lib/mysql
@@ -26,7 +26,7 @@ spec:
               name: db
               key: rootpwd
       - name: mysql-exporter
-        image: "prom/mysqld-exporter:latest"
+        image: "prom/mysqld-exporter:v0.14.0"
         ports:
           - name: metrics
             containerPort: 9104
