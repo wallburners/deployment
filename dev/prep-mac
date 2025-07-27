@@ -4,12 +4,13 @@ if [ -z "$1" ]; then
   exit 1
 fi
 IP="$1"
+NAME="antoine"
 eval `ssh-agent`
 ssh-add ~/.ssh/id_ed25519
 # Already done by scaleway:
 # ssh-copy-id -i ~/.ssh/id_ed25519 m1@"$IP"
-scp wb-signer.p12 m1@"$IP":.
-ssh m1@"$IP" 'mkdir -p ~/.private_keys'
-ssh m1@"$IP" 'mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles/'
-scp *.mobileprovision 'm1@'"$IP"':~/Library/MobileDevice/Provisioning\ Profiles/'
-scp AuthKey_9A867TKJVN.p8 m1@"$IP"':~/.private_keys'
+scp wb-signer.p12 "$NAME"@"$IP":.
+ssh "$NAME"@"$IP" 'mkdir -p ~/.private_keys'
+ssh "$NAME"@"$IP" 'mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles/'
+scp *.mobileprovision "$NAME"@"$IP":'~/Library/MobileDevice/Provisioning\ Profiles/'
+scp AuthKey_9A867TKJVN.p8 "$NAME"@"$IP"':~/.private_keys'
