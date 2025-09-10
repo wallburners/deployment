@@ -13,4 +13,4 @@ scp wb-signer.p12 "$NAME"@"$IP":.
 ssh "$NAME"@"$IP" 'mkdir -p ~/.private_keys'
 ssh "$NAME"@"$IP" 'mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles/'
 scp *.mobileprovision "$NAME"@"$IP":'~/Library/MobileDevice/Provisioning\ Profiles/'
-scp AuthKey_9A867TKJVN.p8 "$NAME"@"$IP"':~/.private_keys'
+scp AuthKey_*.p8 "$NAME"@"$IP"':~/.private_keys'
