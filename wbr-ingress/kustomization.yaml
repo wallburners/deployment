@@ -1,0 +1,5 @@
+resources:
+- pnft-ingress.yaml
+- wb-ingress.yaml
+- 99cams-ingress.yaml
+- moonspace-ingress.yaml

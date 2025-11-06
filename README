@@ -1,0 +1,12 @@
+When installing on a new Kubernetes cluster from scratch, you need:
+* Follow instructions in monitoring/README. You want to do
+  this first so that the nginx ingress installs smoothly
+* Follow instructions in ingress/README to create nginx ingress
+* Install cert-manager in its own namespace:
+helm install \
+  cert-manager oci://quay.io/jetstack/charts/cert-manager \
+  --version v1.18.2 \
+  --namespace cert-manager \
+  --create-namespace \
+  --set crds.enabled=true
+* Create secrets. Look at prod/docs/secrets.txt

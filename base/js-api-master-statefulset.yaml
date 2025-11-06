@@ -1,50 +1,45 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
-  name: js-api
-  labels:
-    app: js-api
+  name: js-api-master
 spec:
-  replicas: 2
+  serviceName: js-api-master
   selector:
     matchLabels:
-      app: js-api
+      app: js-api-master
+  replicas: 1
   template:
     metadata:
       labels:
-        app: js-api
+        app: js-api-master
     spec:
       containers:
-      - name: js-api
+      - name: js-api-master
+        image: antoinewallburners/js-api:v2.15.3.1
         ports:
         - containerPort: 8080
-        image: antoinewallburners/js-api:v2.15.1.18
         env:
           - name: APP_ENV
             value: prod
-          - name: ROOT_URL
-            value: https://wallburners.art
-          - name: WEB3_PROVIDER
-            value: wss://mainnet.infura.io/ws/v3/f5987a8cc31f4cbf85109774f163904d
-          - name: SQUARE_APPID
-            value: sq0idp-LaJMjPNAZDO9kvHJCQ79fQ
-          - name: SQUARE_LOCATIONID
-            value: L1YEEPRSB0FYY
+          - name: ASSET_FOLDER
+            value: /assets
+          - name: GEN_INVOICE
+            value: "true"
           - name: DB_PWD
             valueFrom:
               secretKeyRef:
                 name: db
                 key: wbpwd
-          - name: BURN_OP_PRIV_KEY_HEX
-            valueFrom:
-              secretKeyRef:
-                name: privatekeyshex
-                key: burnop
           - name: ASSET_PRIV_KEY_HEX
             valueFrom:
               secretKeyRef:
                 name: privatekeyshex
                 key: asset
+          - name: BURN_OP_PRIV_KEY_HEX
+            valueFrom:
+              secretKeyRef:
+                name: privatekeyshex
+                key: burnop
           - name: AUTH_SECRET_B64
             valueFrom:
               secretKeyRef:
@@ -75,27 +70,29 @@ spec:
               secretKeyRef:
                 name: appkeysb64
                 key: lost_password
-          - name: SQUARE_ACCESSTOKEN
-            valueFrom:
-              secretKeyRef:
-                name: thirdparty
-                key: square_accesstoken
           - name: MAIL_PWD
             valueFrom:
               secretKeyRef:
                 name: thirdparty
                 key: sendinblue_pwd
+          - name: APP_SECRET_B64
+            value: VTJeaGTPdahsavSezH9FpMhcyKZxXM2xaUlcL0EbhK4
           - name: GOOGLE_APPLICATION_CREDENTIALS
             value: /etc/pnft/secrets/play-integrity-service-account.json
         volumeMounts:
           - name: pnft-secrets
             mountPath: /etc/pnft/secrets
             readOnly: true
+          - mountPath: "/assets"
+            name: assets
         livenessProbe:
           httpGet:
             path: /
             port: 8080
       volumes:
+        - name: assets
+          persistentVolumeClaim:
+            claimName: assets
         - name: pnft-secrets
           secret:
             secretName: pnft-secrets
@@ -103,12 +100,13 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: js-api
   labels:
-    app: js-api
+    app: js-api-master
+  name: js-api-master
 spec:
   ports:
-  - port: 8080
+  - name: js-api-master
+    port: 8080
     protocol: TCP
   selector:
-    app: js-api
+    app: js-api-master

@@ -1,7 +1,7 @@
 resources:
 - ../base
-- js-api.yaml
-- marketplace-deployment.yaml
+- ../wbr-ingress
+- ../papier3-ingress
 patchesStrategicMerge:
 - |-
   $patch: delete
@@ -12,11 +12,39 @@ patchesStrategicMerge:
     namespace: personalnft
 - |-
   $patch: delete
+  apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    name: ingress-ownlee
+    namespace: personalnft
+- |-
+  $patch: delete
   apiVersion: v1
   kind: Service
   metadata:
     name: mysqlwp
+- |-
+  $patch: delete
+  apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    name: js-api-master
 patches:
+  - path: marketplace-deployment.yaml
+  - path: js-api.yaml
+  - path: js-api-master.yaml
+  - target:
+      version: v1
+      kind: Deployment
+      name: js-api
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/env
+        value:
+          - name: APP_ENV
+            value: int
+          - name: GOOGLE_APPLICATION_CREDENTIALS
+            value: /etc/pnft/secrets/play-integrity-service-account.json
   - target:
       group: apps
       version: v1
@@ -162,3 +190,46 @@ patches:
       - op: replace
         path: /spec/rules/1/host
         value: int.moonspace.io
+  # Papier3.0
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: papier3-ingress-meta
+    patch: |-
+      - op: replace
+        path: /metadata/namespace
+        value: integration
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - int.papier3.be
+            secretName: int-papier3-be-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: int.papier3.be
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: papier3-ingress
+    patch: |-
+      - op: replace
+        path: /metadata/namespace
+        value: integration
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - xfer.int.papier3.be
+            secretName: xfer-int-papier3-be-tls
+          - hosts:
+              - int.papier3.be
+            secretName: int-papier3-be-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: xfer.int.papier3.be
+      - op: replace
+        path: /spec/rules/1/host
+        value: int.papier3.be

@@ -1,0 +1,145 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: papier3-ingress-meta
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    nginx.ingress.kubernetes.io/rewrite-target: /api/v2/erc721meta/$1
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+      - mp.papier3.be
+    secretName: mp-papier3-be-tls
+  rules:
+  - host: "mp.papier3.be"
+    http:
+      paths:
+      - pathType: ImplementationSpecific
+        path: "/meta/(.*)"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: papier3-ingress
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+      - xfer.mp.papier3.be
+    secretName: xfer-mp-papier3-be-tls
+  - hosts:
+      - mp.papier3.be
+    secretName: mp-papier3-be-tls
+  rules:
+  - host: "xfer.mp.papier3.be"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/transfer"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/_next"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000
+      - pathType: Prefix
+        path: "/api/v2/qr"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Exact
+        path: "/.well-known/apple-app-site-association"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Exact
+        path: "/.well-known/assetlinks.json"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+  - host: "mp.papier3.be"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/api/v2"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/exclusive"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/api/v2/burnhost"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/api/v2/burntransfer"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/api/v2/collector"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/img"
+        backend:
+          service:
+            name: js-api-master
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/checkmail"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/demoQRCode"
+        backend:
+          service:
+            name: js-api
+            port:
+              number: 8080
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: marketplace-web
+            port:
+              number: 3000

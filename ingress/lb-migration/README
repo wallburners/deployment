@@ -1,0 +1,10 @@
+* Add gateway to existing private network:
+  * Public Cloud > Horizon
+  * Select location of cluster
+  * Add gateway: https://help.ovhcloud.com/csm/fr-public-cloud-network-update-subnet-properties?id=kb_article_view&sysparm_article=KB0061497
+* kubectl apply -f lb.yaml -n ingress-nginx
+* Change DNS
+* Delete old service: kubectl delete svc ingress-nginx-controller -n ingress-nginx
+* Recreate it with helm: helm upgrade ingress-nginx ingress-nginx/ingress-nginx -f values.yaml -n ingress-nginx --create-namespace
+* Change DNS again
+* kubectl delete svc tmp-lb -n ingress-nginx

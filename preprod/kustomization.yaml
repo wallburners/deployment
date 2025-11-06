@@ -1,6 +1,11 @@
 resources:
 - ../base
+- ../wbr-ingress
+- ../papier3-ingress
 patches:
+  - path: js-api-deployment.yaml
+  - path: js-api-master-statefulset.yaml
+  - path: marketplace-deployment.yaml
   - target:
       version: v1
       kind: PersistentVolumeClaim
@@ -149,3 +154,40 @@ patches:
       - op: replace
         path: /spec/rules/1/host
         value: pp.moonspace.io
+  # papier3
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: papier3-ingress-meta
+    patch: |-
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - pp.papier3.be
+            secretName: pp-papier3-be-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: pp.papier3.be
+  - target:
+      group: networking.k8s.io
+      version: v1
+      kind: Ingress
+      name: papier3-ingress
+    patch: |-
+      - op: replace
+        path: /spec/tls
+        value:
+          - hosts:
+              - xfer.pp.papier3.be
+            secretName: xfer-pp-papier3-be-tls
+          - hosts:
+              - pp.papier3.be
+            secretName: pp-papier3-be-tls
+      - op: replace
+        path: /spec/rules/0/host
+        value: xfer.pp.papier3.be
+      - op: replace
+        path: /spec/rules/1/host
+        value: pp.papier3.be

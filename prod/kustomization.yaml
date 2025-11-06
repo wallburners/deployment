@@ -1,3 +1,4 @@
 # Base should be the prod version and only others should be kustomized
 resources:
 - ../base
+- ../wbr-ingress

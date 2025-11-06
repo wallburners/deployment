@@ -1,0 +1,10 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: js-api-master
+spec:
+  template:
+    spec:
+      containers:
+      - name: js-api-master
+        image: antoinewallburners/js-api:v2.15.3.1
