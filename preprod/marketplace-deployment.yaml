@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
       - name: marketplace-web
-        image: antoinewallburners/marketplace-web:v1.3.4.2
+        image: antoinewallburners/marketplace-web:v1.3.4.6
         env:
         - name: APP_ENV
           value: PREPROD
